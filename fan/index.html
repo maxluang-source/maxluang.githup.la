@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ສຸກສັນວັນເກີດເດີ 🎂🎉</title>
+    <meta name="description" content="ອວຍພອນວັນເກີດສຳລັບຄົນພິເສດ">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao+Looped:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div id="bg-effects">
+        <div class="aurora"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="stars-canvas" id="starsCanvas"></div>
+    </div>
+    <div id="particles-js"></div>
+
+    <!-- Cursor glow trail -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Floating navigation dots -->
+    <nav class="side-nav" id="sideNav">
+        <a href="#hero" class="nav-dot active" data-label="ໜ້າຫຼັກ" aria-label="ໜ້າຫຼັກ"></a>
+        <a href="#reasons" class="nav-dot" data-label="ຄຳອວຍພອນ" aria-label="ຄຳອວຍພອນ"></a>
+        <a href="#gallery" class="nav-dot" data-label="ຮູບພາບ" aria-label="ຮູບພາບ"></a>
+        <a href="#message" class="nav-dot" data-label="ຂໍ້ຄວາມ" aria-label="ຂໍ້ຄວາມ"></a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="sparkle-container">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        <div class="hero-content reveal">
+            <div class="hero-emoji-group">
+                <span class="hero-emoji hero-emoji-side">🎉</span>
+                <span class="hero-emoji hero-emoji-main">🎂</span>
+                <span class="hero-emoji hero-emoji-side">🎊</span>
+            </div>
+            <div class="glass-card hero-card">
+                <div class="card-glow"></div>
+                <div class="card-shimmer"></div>
+                <h1 id="typedTitle">🎉 ສຸກສັນວັນເກີດເດີເພີ່ນ!</h1>
+                <div class="divider">
+                    <span>✦</span>
+                </div>
+                <p class="hero-date">🎂 30 / 08 / 2026 🎂</p>
+                <p class="hero-subtitle">ຂໍໃຫ້ມື້ນີ້ເປັນມື້ທີ່ພິເສດທີ່ສຸດຂອງເພີ່ນເດີ 🥳</p>
+                <div class="hero-tags">
+                    <span class="tag">🎂 ວັນເກີດ</span>
+                    <span class="tag">🎁 ຂອງຂວັນ</span>
+                    <span class="tag">🥳 ສະເຫຼີມສະຫຼອງ</span>
+                </div>
+                <div class="scroll-indicator">
+                    <span>ເລື່ອນລົງມາເບິ່ງ</span>
+                    <div class="scroll-arrow">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section class="reasons" id="reasons">
+        <div class="section-header reveal">
+            <span class="section-icon">🎊</span>
+            <h2>ຄຳອວຍພອນຈາກໃຈ</h2>
+            <p class="section-sub">ສິ່ງດີໆທີ່ຢາກໃຫ້ເພີ່ນມີ</p>
+        </div>
+        <div class="card-container">
+            <div class="reason-card reveal glass-card" style="--delay: 0.1s" data-tilt>
+                <div class="card-glow"></div>
+                <div class="card-icon">🌟</div>
+                <div class="card-number">01</div>
+                <h3>ຂໍໃຫ້ມີຄວາມສຸກ</h3>
+                <p>ຂໍໃຫ້ທຸກມື້ຂອງເພີ່ນເຕັມໄປດ້ວຍຮອຍຍິ້ມ ແລະ ສຽງຫົວ ມີຄວາມສຸກທຸກໆວັນເດີ</p>
+                <div class="card-accent-line"></div>
+            </div>
+            <div class="reason-card reveal glass-card" style="--delay: 0.3s" data-tilt>
+                <div class="card-glow"></div>
+                <div class="card-icon">💪</div>
+                <div class="card-number">02</div>
+                <h3>ຂໍໃຫ້ສຸຂະພາບແຂງແຮງ</h3>
+                <p>ຂໍໃຫ້ຮ່າງກາຍແຂງແຮງ ສຸຂະພາບດີ ບໍ່ເຈັບບໍ່ໄຂ້ ມີພະລັງເຕັມເປ່ຍມສະເໝີ</p>
+                <div class="card-accent-line"></div>
+            </div>
+            <div class="reason-card reveal glass-card" style="--delay: 0.5s" data-tilt>
+                <div class="card-glow"></div>
+                <div class="card-icon">✨</div>
+                <div class="card-number">03</div>
+                <h3>ຂໍໃຫ້ສົມຫວັງທຸກຢ່າງ</h3>
+                <p>ຂໍໃຫ້ທຸກຄວາມຝັນເປັນຈິງ ສິ່ງດີໆກຳລັງຈະມາຫາເພີ່ນ ສູ້ໆເດີຄົນເກັ່ງ</p>
+                <div class="card-accent-line"></div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header reveal">
+            <span class="section-icon">📸</span>
+            <h2>ຊ່ວງເວລາແຫ່ງຄວາມສຸກ</h2>
+            <p class="section-sub">ຮູບພາບທີ່ນ່າຈົດຈຳ</p>
+        </div>
+        <div class="photo-grid">
+            <div class="photo-frame reveal" style="--delay: 0.1s; background-image: url('images/photo1.jpg'); background-size: cover; background-position: center 20%;">
+                <div class="photo-caption">🎂 ວັນພິເສດ</div>
+            </div>
+            <div class="photo-frame reveal" style="--delay: 0.2s; background-image: url('images/photo2.jpg'); background-size: cover; background-position: center 20%;">
+                <div class="photo-caption">✨ ຄວາມຊົງຈຳທີ່ງາມ</div>
+            </div>
+            <div class="photo-frame reveal" style="--delay: 0.3s; background-image: url('images/photo3.png'); background-size: cover; background-position: center 20%;">
+                <div class="photo-caption">🎉 ສະເຫຼີມສະຫຼອງ</div>
+            </div>
+            <div class="photo-frame reveal" style="--delay: 0.4s; background-image: url('images/photo4.jpg'); background-size: cover; background-position: center;">
+                <div class="photo-caption">🎁 ມື້ແຫ່ງຄວາມສຸກ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message" id="message">
+        <div class="message-wrapper reveal">
+            <div class="glass-card message-card">
+                <div class="card-glow"></div>
+                <div class="card-shimmer"></div>
+                <div class="message-icon">🎂</div>
+                <h2>ຄຳອວຍພອນວັນເກີດ</h2>
+                <div class="divider"><span>🎀</span></div>
+                <p class="message-text">
+                    ສຸກສັນວັນເກີດເດີ ຄົນພິເສດ!<br>
+                    ຂໍໃຫ້ປີນີ້ເປັນປີທີ່ດີທີ່ສຸດຂອງເພີ່ນ<br>
+                    ຂໍໃຫ້ມີແຕ່ສິ່ງດີໆເຂົ້າມາໃນຊີວິດ<br>
+                    <span class="highlight">ສຸກສັນວັນເກີດ ຮັກເພີ່ນເດີ! 🎉🎂💖</span>
+                </p>
+
+
+
+                <button id="surpriseBtn" class="btn" aria-label="ຄລິກເພື່ອເປີດຂອງຂວັນ">
+                    <span class="btn-text">🎁 ຄລິກເພື່ອເປີດຂອງຂວັນ</span>
+                    <span class="btn-shine"></span>
+                    <span class="btn-ripple"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-hearts">
+            <span>🎂</span><span>🎉</span><span>🎊</span>
+        </div>
+        <p>ເຮັດດ້ວຍ ❤️ ສຳລັບວັນເກີດຄົນພິເສດ</p>
+        <p class="footer-year">2026</p>
+    </footer>
+
+    <script>
+        // Auth check - redirect to login if not logged in
+        if (!sessionStorage.getItem('loggedIn')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

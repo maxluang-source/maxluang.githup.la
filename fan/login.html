@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ເຂົ້າສູ່ລະບົບ 🎂</title>
+    <meta name="description" content="ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງຄຳອວຍພອນວັນເກີດ">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao+Looped:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== Design Tokens ===== */
+        :root {
+            --primary: #e84393;
+            --primary-light: #fd79a8;
+            --accent-glow: rgba(232, 67, 147, 0.4);
+            --purple: #6c5ce7;
+            --bg-deep: #0a0015;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Lao Looped', sans-serif;
+            background: var(--bg-deep);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== Background ===== */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .aurora {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.3;
+            animation: auroraMove 14s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        .aurora-1 {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, #e84393, rgba(232, 67, 147, 0.3) 40%, transparent 70%);
+            top: -30%;
+            left: -20%;
+        }
+
+        .aurora-2 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, #6c5ce7, rgba(108, 92, 231, 0.3) 40%, transparent 70%);
+            bottom: -30%;
+            right: -20%;
+            animation-delay: -5s;
+            animation-duration: 18s;
+        }
+
+        .aurora-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #fd79a8, rgba(253, 121, 168, 0.3) 40%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+            animation-duration: 22s;
+        }
+
+        @keyframes auroraMove {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(80px, -60px) scale(1.1) rotate(3deg);
+            }
+
+            50% {
+                transform: translate(-40px, 40px) scale(0.9) rotate(-2deg);
+            }
+
+            75% {
+                transform: translate(60px, 20px) scale(1.05) rotate(1deg);
+            }
+
+            100% {
+                transform: translate(-20px, -30px) scale(1.02) rotate(-1deg);
+            }
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: starTwinkle var(--dur) ease-in-out var(--delay) infinite;
+            opacity: 0;
+        }
+
+        @keyframes starTwinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== Floating Particles ===== */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== Login Container ===== */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 1.5rem;
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow:
+                0 16px 48px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.8s var(--transition-bounce) forwards;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+            animation: shimmer 3s ease-in-out 1s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 50%);
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* ===== Login Header ===== */
+        .login-emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(232, 67, 147, 0.4));
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.15);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.1);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #f8a5c2 50%, #fd79a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.3rem;
+        }
+
+        .login-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== Form ===== */
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            padding-left: 0.3rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Noto Sans Lao Looped', sans-serif;
+            outline: none;
+            transition: all 0.3s var(--transition-smooth);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .form-input:focus {
+            border-color: rgba(232, 67, 147, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(232, 67, 147, 0.1), inset 0 0 20px rgba(232, 67, 147, 0.03);
+        }
+
+        .form-input.error {
+            border-color: #ff6b6b;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-5px);
+            }
+
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* ===== Error Message ===== */
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .error-msg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Submit Button ===== */
+        .login-btn {
+            width: 100%;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-family: 'Noto Sans Lao Looped', sans-serif;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(232, 67, 147, 0.3);
+            transition: all 0.4s var(--transition-smooth);
+            font-weight: 600;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(232, 67, 147, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .login-btn .btn-shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: btnShine 4s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+            0% {
+                left: -100%;
+            }
+
+            40%,
+            100% {
+                left: 100%;
+            }
+        }
+
+        .login-btn .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== Divider ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(253, 121, 168, 0.4), transparent);
+        }
+
+        .divider span {
+            color: var(--primary-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== Footer ===== */
+        .login-footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.25);
+            margin-top: 0.5rem;
+        }
+
+        /* ===== Selection ===== */
+        ::selection {
+            background: rgba(232, 67, 147, 0.3);
+            color: white;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .login-title {
+                font-size: 1.6rem;
+            }
+
+            .login-emoji {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background effects -->
+    <div class="bg-effects">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+    </div>
+    <div class="stars" id="starsContainer"></div>
+    <div class="particles" id="particlesContainer"></div>
+
+    <!-- Login Card -->
+    <div class="login-container">
+        <div class="login-card">
+            <div class="card-glow"></div>
+            <div class="card-shimmer"></div>
+
+            <span class="login-emoji">🎂</span>
+            <h1 class="login-title">ເຂົ້າສູ່ລະບົບ</h1>
+            <p class="login-subtitle">ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງຄຳອວຍພອນ ✨</p>
+
+            <form id="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <label class="form-label" for="username">👤 ຊື່ຜູ້ໃຊ້</label>
+                    <input type="text" id="username" class="form-input" placeholder="ໃສ່ຊື່ຂອງເຈົ້າ..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">🔒 ລະຫັດຜ່ານ</label>
+                    <input type="password" id="password" class="form-input" placeholder="ໃສ່ລະຫັດຜ່ານ..." required>
+                </div>
+
+                <div class="error-msg" id="errorMsg">❌ ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ</div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text">🎉 ເຂົ້າສູ່ລະບົບ</span>
+                    <span class="btn-shine"></span>
+                </button>
+            </form>
+
+            <div class="divider"><span>🎀</span></div>
+            <p class="login-footer">ເຮັດດ້ວຍ ❤️ ສຳລັບຄົນພິເສດ</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== Stars =====
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 60; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2 + 1;
+            star.style.cssText = `
+                width: ${size}px; height: ${size}px;
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                --dur: ${Math.random() * 4 + 3}s;
+                --delay: ${Math.random() * 5}s;
+            `;
+            starsContainer.appendChild(star);
+        }
+
+        // ===== Floating Particles =====
+        const particlesContainer = document.getElementById('particlesContainer');
+        const emojis = ['🎂', '🎉', '🎊', '🎁', '✨', '🎈', '⭐', '🌟'];
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            const x = Math.random() * 100;
+            const dur = Math.random() * 5 + 7;
+            const size = Math.random() * 14 + 10;
+            const drift = (Math.random() - 0.5) * 100;
+
+            Object.assign(p.style, {
+                position: 'absolute',
+                left: x + 'vw',
+                bottom: '-30px',
+                fontSize: size + 'px',
+                opacity: '0',
+                pointerEvents: 'none',
+                animation: `floatUp ${dur}s ease-out forwards`,
+                '--drift': drift + 'px'
+            });
+
+            particlesContainer.appendChild(p);
+            setTimeout(() => p.remove(), dur * 1000);
+        }
+
+        // Inject float animation
+        const floatStyle = document.createElement('style');
+        floatStyle.textContent = `
+            @keyframes floatUp {
+                0% { transform: translateY(0) translateX(0) scale(0); opacity: 0; }
+                10% { opacity: 0.5; transform: translateY(-10vh) translateX(0) scale(1); }
+                80% { opacity: 0.2; }
+                100% { transform: translateY(-110vh) translateX(var(--drift)) rotate(360deg) scale(0.3); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(floatStyle);
+        setInterval(createParticle, 800);
+
+        // ===== Login Logic =====
+        // ตั้งค่า username และ password ที่ถูกต้องตรงนี้
+        const VALID_USERNAME = 'Toukta khn narhux';
+        const VALID_PASSWORD = '3082026';
+
+        const form = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorMsg = document.getElementById('errorMsg');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                // Success - save to sessionStorage and redirect
+                sessionStorage.setItem('loggedIn', 'true');
+
+                // Success animation
+                const btn = document.getElementById('loginBtn');
+                btn.querySelector('.btn-text').textContent = '✅ ສຳເລັດ!';
+                btn.style.background = 'linear-gradient(135deg, #00b894, #55efc4)';
+                btn.style.boxShadow = '0 8px 30px rgba(0, 184, 148, 0.4)';
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 800);
+            } else {
+                // Error
+                errorMsg.classList.add('show');
+                usernameInput.classList.add('error');
+                passwordInput.classList.add('error');
+
+                setTimeout(() => {
+                    usernameInput.classList.remove('error');
+                    passwordInput.classList.remove('error');
+                }, 500);
+
+                setTimeout(() => {
+                    errorMsg.classList.remove('show');
+                }, 3000);
+            }
+        });
+
+        // Remove error state on input
+        [usernameInput, passwordInput].forEach(input => {
+            input.addEventListener('input', () => {
+                errorMsg.classList.remove('show');
+                input.classList.remove('error');
+            });
+        });
+    </script>
+</body>
+
+</html>
